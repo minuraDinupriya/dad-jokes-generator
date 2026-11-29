@@ -3,16 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get a random dad joke, with a local collection for when the joke API is unavailable.">
+    <meta name="theme-color" content="#f8f3e8">
+    <link rel="icon" href="./asset/images/dad-jokes.webp" type="image/webp">
     <link rel="stylesheet" href="./asset/css/style.css">
     <title>Dad Jokes Generator</title>
 </head>
 <body>
-    <div class="container">
-        <h1 class="heading">Dad Jokes Generator</h1>
-        <p class="joke" id="joke">Dad joke</p>
-        <button class="btn" id="btn">Tell me a joke</button>
-    </div>
+    <header class="masthead">
+        <div class="masthead-inner page-width">
+            <span class="brand">
+                <span class="brand-mark" aria-hidden="true">✳</span>
+                Dad Jokes Generator
+            </span>
+            <a class="source-link" href="https://github.com/minuraDinupriya/dad-jokes-generator">View source</a>
+        </div>
+    </header>
 
-    <script src="./asset/js/app.js"></script>
+    <main class="hero page-width">
+        <div class="generator">
+            <h1>Dad Jokes<span>.</span></h1>
+            <p class="introduction">Get a joke, even if the joke service is down.</p>
+
+            <div class="joke-card">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <div class="joke" aria-live="polite" aria-atomic="true">
+                    <p class="joke-setup" id="joke-setup"></p>
+                    <p class="joke-punchline" id="joke-punchline" hidden></p>
+                </div>
+                <noscript><p>Enable JavaScript to get a joke.</p></noscript>
+            </div>
+
+            <div class="actions" id="joke-actions" hidden>
+                <button class="button button-primary" id="next-joke" type="button">
+                    <span class="shuffle-icon" aria-hidden="true">↻</span>
+                    <span id="next-joke-label">Tell me another</span>
+                </button>
+                <button class="button button-secondary" id="copy-joke" type="button" disabled>
+                    <span class="copy-icon" aria-hidden="true"></span>
+                    Copy joke
+                </button>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" role="status"></p>
+        </div>
+
+        <div class="illustration">
+            <img src="./asset/images/dad-jokes.webp" alt="" width="1040" height="1040">
+        </div>
+    </main>
+
+    <script type="module" src="./asset/js/app.js"></script>
 </body>
 </html>

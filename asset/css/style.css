@@ -1,52 +1,273 @@
-body{
-    margin: 0;
-    background: linear-gradient(to left bottom, lightblue,lightpink,lightblue);
+:root {
+    color-scheme: light;
+    --paper: #f8f3e8;
+    --card: #fffcf5;
+    --ink: #2c211a;
+    --muted: #665545;
+    --accent: #a93113;
+    --accent-hover: #88270f;
+    --line: #d8c9b7;
+    --gold: #e9b959;
+    --display-font: Georgia, "Times New Roman", serif;
+    --body-font: system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
     min-height: 100vh;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.5 var(--body-font);
+}
+
+.page-width {
+    width: min(100% - 3rem, 71rem);
+    margin-inline: auto;
+}
+
+.masthead {
+    border-bottom: 1px solid var(--line);
+}
+
+.masthead-inner {
+    min-height: 4.75rem;
     display: flex;
-    justify-content: center;
+    flex-wrap: wrap;
     align-items: center;
-    font-family: monospace;
+    justify-content: space-between;
+    column-gap: 1rem;
+    padding-block: 0.75rem;
 }
 
-.container{
-    background-color: rgba(255, 255, 255, .3);
-    padding: 20px;
-    box-shadow: 0 6px 10px rgba(0,0,0,.3);
-    border-radius: 15px;
-    width: 85%;
-    text-align: center;
-    color: darkgreen;
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 750;
 }
 
-.heading{
-    font-size: 35px;
-    font-weight: 200;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    text-shadow: 5px 5px 2px rgba(0,0,0,.3);
-    letter-spacing: 2px;
+.brand-mark {
+    display: grid;
+    width: 2rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 1.25rem;
+    line-height: 1;
 }
 
-.joke{
-    font-size: 25px;
-    font-weight: 500;
-    margin: 40px;
+.source-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-underline-offset: 0.24em;
 }
 
-.btn{
-    font-size: 18px;
+.source-link:hover {
+    color: var(--accent);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6.5vw, 6rem);
+    padding-block: clamp(3rem, 9vw, 7.5rem);
+    padding-inline-end: 0.45rem;
+}
+
+h1 {
+    margin: 0 0 0.65rem;
+    font: 700 clamp(3.75rem, 7.2vw, 6.65rem)/0.99 var(--display-font);
+    letter-spacing: -0.065em;
+}
+
+h1 span,
+.quote-mark {
+    color: var(--accent);
+}
+
+.introduction {
+    margin: 0 0 2rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.75vw, 1.18rem);
+}
+
+.joke-card {
+    display: flex;
+    min-height: 12.25rem;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.4rem 1.75rem 1.7rem;
+    border: 1px solid var(--ink);
+    border-radius: 0.65rem;
+    background: var(--card);
+    box-shadow: 0.3rem 0.32rem 0 var(--gold);
+}
+
+.quote-mark {
+    height: 2.2rem;
+    font: 700 4.5rem/1 var(--display-font);
+}
+
+.joke-setup,
+.joke-punchline {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-family: var(--display-font);
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    line-height: 1.24;
+}
+
+.joke-punchline {
+    margin-top: 0.5rem;
+    color: var(--accent);
     font-weight: 700;
-    border-radius: 5px;
-    cursor: pointer;
-    padding: 10px;
-    background-color: rgba(255, 255, 255, .3);
-    border-color: rgba(255, 255, 255, .6);
-    text-transform: uppercase;
-    width: 300px;
-    color: darkgreen;
 }
 
-.btn:hover{
-    background-color: rgba(255, 255, 255, .5);
-    box-shadow: 0px 4px 4px rgba(0,0,0,.3);
-    transition: all 300ms ease;
+.actions:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.55rem;
+}
+
+.button {
+    display: inline-flex;
+    min-height: 3.15rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1.05rem;
+    border: 1px solid var(--ink);
+    border-radius: 0.45rem;
+    color: var(--ink);
+    font: 680 1rem/1.25 var(--body-font);
+    cursor: pointer;
+    transition: background-color 150ms;
+}
+
+.button-primary {
+    background-color: var(--accent);
+    box-shadow: 0.15rem 0.16rem 0 var(--ink);
+    color: white;
+}
+
+.button-primary:hover:not([aria-disabled]) {
+    background-color: var(--accent-hover);
+}
+
+.button[aria-disabled="true"],
+.button:disabled {
+    cursor: wait;
+    opacity: 0.72;
+}
+
+.button-secondary {
+    background-color: var(--card);
+}
+
+.button-secondary:hover:not(:disabled) {
+    background-color: #f0e6d5;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.shuffle-icon {
+    font-size: 1.35rem;
+    line-height: 0.8;
+}
+
+.copy-icon {
+    position: relative;
+    width: 0.77rem;
+    height: 0.88rem;
+    margin: 0.16rem 0.14rem 0 0;
+    border: 1.5px solid currentColor;
+    border-radius: 0.15rem;
+}
+
+.copy-icon::after {
+    position: absolute;
+    inset: -0.29rem -0.29rem 0.14rem 0.14rem;
+    border: 1.5px solid currentColor;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 0 0.15rem 0 0;
+    content: "";
+}
+
+.copy-feedback {
+    min-height: 1.5em;
+    margin: 0.65rem 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.illustration {
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 0.65rem;
+    background-color: #f1dcb9;
+    box-shadow: 0.45rem 0.45rem 0 var(--ink);
+}
+
+.illustration img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 48rem) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        max-width: 36rem;
+    }
+
+    .illustration {
+        width: min(100%, 28rem);
+    }
+}
+
+@media (max-width: 26rem) {
+    .page-width {
+        width: calc(100% - 2rem);
+    }
+
+    h1 {
+        font-size: clamp(3rem, 13vw, 3.75rem);
+    }
+
+    .joke-card {
+        padding-inline: 1.15rem;
+    }
+
+    .actions:not([hidden]) {
+        gap: 0.65rem;
+    }
+
+    .button {
+        gap: 0.5rem;
+        padding-inline: 0.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+    }
 }
